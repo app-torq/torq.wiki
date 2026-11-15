@@ -14,7 +14,7 @@ The searchable lists cascade: picking an engine fills engine code, power, displa
 - **Generations are chassis codes** where known (W203, S203, E46, Golf IV (1J), Astra H), with body style and production years as extra detail. Covered: Mercedes-Benz, BMW, Volkswagen, Audi, Porsche and Opel. Other makes show the production years.
 
 > [!TIP]
-> The chassis codes come from a hand-maintained table, [`chassis.txt`](https://github.com/marekbeckmann/torq/blob/main/internal/catalog/catalogsync/chassis.txt), because the data sources only carry production years. Corrections and additions are welcome as pull requests.
+> The chassis codes come from a hand-maintained table, [`chassis.txt`](https://github.com/app-torq/torq/blob/main/internal/catalog/catalogsync/chassis.txt), because the data sources only carry production years. Corrections and additions are welcome as pull requests.
 
 ## Updating the catalog
 
@@ -27,7 +27,7 @@ An online catalog is kept across restarts until a torq release bundles newer dat
 - **KBA FZ 6** (Kraftfahrt-Bundesamt), under Datenlizenz Deutschland – Namensnennung – Version 2.0.
 - **vehicle-makes-models** (gor3a, compiled from autoevolution.com), under the Open Database License 1.0.
 
-The combined catalog is distributed under the ODbL 1.0. The exact attributions, retrieval dates and all transformations are in [`NOTICE.md`](https://github.com/marekbeckmann/torq/blob/main/internal/catalog/data/NOTICE.md) and in the app under **Settings → About & data sources**.
+The combined catalog is distributed under the ODbL 1.0. The exact attributions, retrieval dates and all transformations are in [`NOTICE.md`](https://github.com/app-torq/torq/blob/main/internal/catalog/data/NOTICE.md) and in the app under **Settings → About & data sources**.
 
 > [!NOTE]
 > The KBA's SV 4.2 directory, which has kW, cm³ and fuel per HSN/TSN, is published as "all rights reserved" and is therefore not bundled. That is why an HSN/TSN lookup fills make and model only; the technical data comes from the engine list or your own entry.

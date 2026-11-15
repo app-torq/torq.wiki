@@ -1,6 +1,6 @@
 # Deployment
 
-The repository includes a complete setup for a small VPS with automatic deployments. The step-by-step guide is [`docs/deployment.md`](https://github.com/marekbeckmann/torq/blob/main/docs/deployment.md); this page summarises it.
+The repository includes a complete setup for a small VPS with automatic deployments. The step-by-step guide is [`docs/deployment.md`](https://github.com/app-torq/torq/blob/main/docs/deployment.md); this page summarises it.
 
 ```
 git push ─▶ GitHub Actions: lint, tests, container and end-to-end checks
@@ -11,7 +11,7 @@ browser ─▶ https://torq.<your-domain> ─▶ Cloudflare ─▶ tunnel (cloud
 
 - **Server**: any small Linux VPS with Docker, e.g. a Hetzner CAX11 (ARM, about €4 a month). Only SSH needs to be reachable.
 - **HTTPS and domain**: a Cloudflare Tunnel connects your domain to the container, no open web ports and no certificates to manage. Optionally put Cloudflare Access in front.
-- **Stack**: [`deploy/docker-compose.yml`](https://github.com/marekbeckmann/torq/blob/main/deploy/docker-compose.yml) with torq and `cloudflared`; settings in `/opt/torq/torq.env` from [`deploy/env.example`](https://github.com/marekbeckmann/torq/blob/main/deploy/env.example).
+- **Stack**: [`deploy/docker-compose.yml`](https://github.com/app-torq/torq/blob/main/deploy/docker-compose.yml) with torq and `cloudflared`; settings in `/opt/torq/torq.env` from [`deploy/env.example`](https://github.com/app-torq/torq/blob/main/deploy/env.example).
 - **CI/CD**: the deploy job runs only when the repository variable `DEPLOY_HOST` is set, with an SSH deploy key and known-hosts entry as secrets.
 
 > [!TIP]

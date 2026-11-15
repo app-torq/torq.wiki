@@ -16,13 +16,16 @@ make setup     # go mod download + npm ci
 make dev       # Go API on :8080 (data in ./.data) + Vite on :5173 (proxies /api)
 make check     # go vet, golangci-lint, sqlc diff, tsc, eslint, i18n key and error-code check
 make test      # go test + vitest
-make e2e       # builds bin/torq and runs the Playwright suite against it
+make e2e       # builds bin/torq and runs the Playwright suite against it (run the whole suite)
 make build     # bin/torq with the frontend embedded
 make docker    # production image
 make generate  # sqlc generate
 ```
 
-Local settings for `make dev`, such as the auto-fill keys, go into a `.env` file in the repository root; copy [`.env.example`](https://github.com/marekbeckmann/torq/blob/main/.env.example).
+Local settings for `make dev`, such as the auto-fill keys, go into a `.env` file in the repository root; copy [`.env.example`](https://github.com/app-torq/torq/blob/main/.env.example). `make check` needs `make build-web` first, because the binary embeds `web/dist`.
+
+> [!NOTE]
+> The Makefile exports `.env` to every target, including `make e2e`. With the auto-fill keys set, the spec-sources test fails because it expects the feature to be off. Run `make build && npm run e2e --prefix web` instead, or leave the keys out of `.env` while testing.
 
 ## Demo data
 
@@ -47,12 +50,14 @@ This creates the user `demo` / `torq-demo-password` and one vehicle with a year 
 | `internal/notify` | Webhooks, presets and digests |
 | `web/src` | Frontend; translations in `web/src/i18n/locales/{en,de}` |
 | `web/e2e` | Playwright end-to-end tests |
+| `openapi.yaml` | The API contract, checked against the server by the Go tests |
 
 ## Conventions
 
 - Every user-facing string goes through i18n, in English and German. `make check` fails on missing keys.
 - Schema changes need a new migration; migrations never change after release.
-- Units are metric; the only display option is kW or PS for engine power.
+- Values are stored and sent in metric units. Convert only where a value is shown or typed: `web/src/lib/units.ts` and `format.ts` in the web app (a vehicle's distances use its `odometer_unit`), `i18n.Locale.Distance` for webhook text. See [Units and formats](Units-and-Formats).
+- The API is additive within `/api/v1`: change `openapi.yaml` with the handler, and raise `APIVersion` and `info.version` in a release that adds something. See [API and apps](API-and-Apps).
 
 ## Updating the bundled catalog
 
@@ -62,4 +67,4 @@ Maintainers rebuild `internal/catalog/data/catalog_seed.json.gz` from downloaded
 make catalog FZ6=fz6_2024.xlsx GOR3A=all.json GOR3A_SHA=<commit> RETRIEVED=YYYY-MM-DD
 ```
 
-The report lists how many generations got a chassis code per make. Update [`NOTICE.md`](https://github.com/marekbeckmann/torq/blob/main/internal/catalog/data/NOTICE.md) with the new retrieval date and commit.
+The report lists how many generations got a chassis code per make. Update [`NOTICE.md`](https://github.com/app-torq/torq/blob/main/internal/catalog/data/NOTICE.md) with the new retrieval date and commit.

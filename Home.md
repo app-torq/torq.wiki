@@ -10,6 +10,9 @@ torq is a self-hosted maintenance logbook and DIY repair tracker for people who 
 
 ## Using torq
 
+- **[Units and formats](Units-and-Formats)**: metric, US or UK units, odometer unit per vehicle, date and time formats.
+- **[Reminders](Reminders)**: by distance or time, due-soon windows, and work that was never done.
+- **[Using torq on your phone](Phone-App)**: install it as an app from the browser.
 - **[Notifications and webhooks](Notifications-and-Webhooks)**: Discord, ntfy, Gotify, Home Assistant and the generic JSON payload.
 - **[Vehicle catalog](Vehicle-Catalog)**: HSN/TSN quick-fill, make → model → chassis code → engine, and online catalog updates.
 - **[Spec sheet auto-fill](Spec-Sheet-Auto-Fill)**: look up fluids, capacities, lug torque and tyre pressure on the web, with sources.
@@ -17,7 +20,8 @@ torq is a self-hosted maintenance logbook and DIY repair tracker for people who 
 ## Operating torq
 
 - **[Data and backups](Data-and-Backups)**: what is stored where, backups, upgrades and rollbacks.
+- **[API and apps](API-and-Apps)**: the REST API, token sign-in and the Devices list.
 - **[Development](Development)**: build, test and contribute.
 
 > [!NOTE]
-> The project rules (single dark theme, metric units, webhook-only notifications, offline vehicle lookups) are deliberate. Feature requests are welcome; they are checked against these rules.
+> The project rules (single dark theme, metric storage, webhook-only notifications, offline vehicle lookups) are deliberate. Feature requests are welcome; they are checked against these rules.

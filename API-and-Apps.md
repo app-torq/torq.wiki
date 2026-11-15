@@ -1,0 +1,23 @@
+# API and apps
+
+The web app and any other client use the same JSON API under `/api/v1`.
+
+- **Contract**: [`openapi.yaml`](https://github.com/app-torq/torq/blob/main/openapi.yaml) (OpenAPI 3.1). Every release has the matching file attached, so a client can pin the exact contract of a server version.
+- **Guide**: [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md) explains sign-in, errors, units and the compatibility rules.
+
+## Signing in
+
+Browsers use a session cookie. Apps and scripts sign in with `"token": true` and send `Authorization: Bearer <token>`. Tokens, like browser sessions, expire after 30 days without use. `GET /api/v1/instance` tells a client which server it's talking to before sign-in, including the API level (`api_version`) for feature detection.
+
+**Settings → Devices** lists every browser and app signed in to your account, with last activity and IP address. Sign out a single device (e.g. a lost phone) or all others at once.
+
+## Compatibility
+
+Within `/api/v1`, changes are additive only: nothing is renamed or removed, and no request field becomes required. `api_version` rises with every release that adds something. Clients should ignore unknown fields and handle new values in fields whose description lists the possible values.
+
+## Units
+
+The API is always metric (`*_km`, `*_ml`, Nm, bar, cm³, `power_w`). A vehicle's distances should be shown in its `odometer_unit`; everything else in the signed-in user's unit preferences from `GET /auth/me`. See [Units and formats](Units-and-Formats).
+
+> [!WARNING]
+> Don't add CORS headers, in torq or in a proxy in front of it. Bearer requests skip the CSRF header because browsers can't send them cross-site without CORS; adding CORS would make that unsafe.

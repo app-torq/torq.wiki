@@ -36,8 +36,14 @@ Each vehicle's **History** can be printed or exported as JSON or CSV, for archiv
 
 ## Upgrades
 
-Pull the new image and recreate the container. Schema migrations run automatically at startup and only move forward. Before each migration torq copies the database to `/data/backups/`.
+1. Read the [release notes](https://github.com/app-torq/torq/releases). Their **Upgrading** section says whether the release migrates the database.
+2. **Back up first**, especially when a release migrates the database (v1.3.0 rebuilds several tables): stop torq and copy the volume as shown above.
+3. Pull the new image and recreate the container. Schema migrations run automatically at startup and only move forward. Before each migration torq also copies the database to `/data/backups/` (newest 3 kept). Don't stop the container while a migration runs.
 
 ## Rolling back
 
-Images are tagged by commit (`ghcr.io/marekbeckmann/torq:sha-<commit>`). To go back, run the earlier image. If the older version refuses the newer database, restore the copy from `/data/backups/` that was taken before the upgrade.
+Images are tagged `latest` and by commit (`ghcr.io/app-torq/torq:sha-<commit>`); a release's commit is shown on its release page. To go back:
+
+1. Stop torq.
+2. If the newer version migrated the database, restore your backup, or the copy in `/data/backups/` taken before the upgrade. An older version isn't meant to run on a newer schema.
+3. Start the earlier image, e.g. v1.2.0 is `ghcr.io/app-torq/torq:sha-de3db198af42c812b316bd5d17351edb1a7adce6`.

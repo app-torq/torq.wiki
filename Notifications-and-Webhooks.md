@@ -60,7 +60,8 @@ Failed deliveries are retried after 30 seconds, 2 minutes and 10 minutes. Every 
     "id": 1,
     "name": "Mercedes-Benz C 220 CDI",
     "license_plate": "B-TQ 646",
-    "current_odometer_km": 225350
+    "current_odometer_km": 225350,
+    "odometer_unit": "km"
   }
 }
 ```
@@ -70,12 +71,13 @@ Failed deliveries are retried after 30 seconds, 2 minutes and 10 minutes. Every 
 | `schema` | Always `torq.notification/v1` |
 | `event` | One of the events above |
 | `severity` | `info`, `warning` or `critical` |
-| `title`, `message` | Human-readable text in the endpoint owner's language |
+| `title`, `message` | Human-readable text in the endpoint owner's language; distances use the vehicle's odometer unit ("559 mi left") |
 | `url` | Link into torq; only present when `TORQ_BASE_URL` is set |
 | `sent_at` | RFC 3339 timestamp |
 | `reminder.state` | `due_soon` or `overdue` |
 | `reminder.trigger` | Which limit caused the state: `km` or `time` |
-| `reminder.remaining_km`, `remaining_days` | Negative when overdue |
+| `reminder.remaining_km`, `remaining_days` | Negative when overdue. Distances in JSON are always km |
+| `vehicle.odometer_unit` | `km` or `mi`: the unit to show the vehicle's distances in |
 | `vehicle` | The vehicle; absent in digests (each digest item carries its own `vehicle`) |
 
 Digests replace `reminder` and `vehicle` with a `digest` object:
