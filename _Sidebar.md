@@ -8,6 +8,7 @@
 **Features**
 - [Units and formats](Units-and-Formats)
 - [Reminders](Reminders)
+- [Project priorities](Project-Priorities)
 - [Using torq on your phone](Phone-App)
 - [Notifications and webhooks](Notifications-and-Webhooks)
 - [Vehicle catalog](Vehicle-Catalog)
