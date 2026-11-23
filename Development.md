@@ -25,7 +25,7 @@ make generate  # sqlc generate
 Local settings for `make dev`, such as the auto-fill keys, go into a `.env` file in the repository root; copy [`.env.example`](https://github.com/app-torq/torq/blob/main/.env.example). `make check` needs `make build-web` first, because the binary embeds `web/dist`.
 
 > [!NOTE]
-> The Makefile exports `.env` to every target, including `make e2e`. With the auto-fill keys set, the spec-sources test fails because it expects the feature to be off. Run `make build && npm run e2e --prefix web` instead, or leave the keys out of `.env` while testing.
+> The Makefile exports `.env` to every target. The e2e test server always runs with the auto-fill keys empty, so `make e2e` behaves the same with or without them in `.env`.
 
 ## Demo data
 
