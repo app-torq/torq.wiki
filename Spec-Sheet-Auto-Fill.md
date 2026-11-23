@@ -13,6 +13,8 @@ GEMINI_API_KEY=…        # https://aistudio.google.com/apikey, free tier
 
 Without both keys the button is disabled and says which key is missing.
 
+The auto-fill looks up the fields shared by cars and motorcycles. A motorcycle's drivetrain, fork oil and valve clearance are not looked up; enter them yourself (see [Motorcycles](Motorcycles)).
+
 > [!NOTE]
 > When the auto-fill runs, the vehicle's make, model, chassis code, year and engine go to Tavily, and those plus HSN/TSN and the search results go to Google. Nothing else leaves your server.
 

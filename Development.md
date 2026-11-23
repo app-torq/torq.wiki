@@ -34,7 +34,7 @@ make build
 TORQ_ENABLE_SEED=true TORQ_DATA_DIR=./.data ./bin/torq seed-demo
 ```
 
-This creates the user `demo` / `torq-demo-password` and one vehicle with a year of history, as long as the instance has no users yet. `--vehicles 10 --years 5` adds bulk data.
+This creates the user `demo` / `password123` (as long as the instance has no users yet), a car with a year of history, and showcase vehicles for the newer features: a JDM car in cm³ and PS, a US car in miles, a tractor tracked by hours, a motorcycle with its spec sheet, and projects with priorities and tags. `--vehicles 10 --years 5` adds bulk data.
 
 ## Layout
 
@@ -45,7 +45,7 @@ This creates the user `demo` / `torq-demo-password` and one vehicle with a year 
 | `internal/httpapi` | HTTP handlers, routing, middleware |
 | `internal/store` | sqlc-generated queries (`queries/*.sql` is the source) |
 | `internal/db/migrations` | Forward-only SQL migrations, applied at startup |
-| `internal/catalog` | Vehicle catalog import and lookups; `catalogsync` builds it, `chassis.txt` maps chassis codes |
+| `internal/catalog` | Vehicle catalog import and lookups; `catalogsync` builds it, `chassis.txt` maps chassis codes, `motorcycles.txt` corrects motorcycle names |
 | `internal/specfill` | Spec sheet auto-fill (Tavily + Gemini) |
 | `internal/notify` | Webhooks, presets and digests |
 | `web/src` | Frontend; translations in `web/src/i18n/locales/{en,de}` |
@@ -61,10 +61,11 @@ This creates the user `demo` / `torq-demo-password` and one vehicle with a year 
 
 ## Updating the bundled catalog
 
-Maintainers rebuild `internal/catalog/data/catalog_seed.json.gz` from downloaded source files:
+Maintainers rebuild `internal/catalog/data/catalog_seed.json.gz` from downloaded source files. The RDW motorcycle data is a query result rather than a file, so it's downloaded in a separate step; the build itself stays offline:
 
 ```bash
-make catalog FZ6=fz6_2024.xlsx GOR3A=all.json GOR3A_SHA=<commit> RETRIEVED=YYYY-MM-DD
+go run ./cmd/catalog-sync --fetch-rdw ./rdw    # writes rdw-aggregate.csv and rdw-fuel.csv
+make catalog FZ6=fz6_2024.xlsx GOR3A=all.json GOR3A_SHA=<commit> RDW=./rdw RETRIEVED=YYYY-MM-DD
 ```
 
-The report lists how many generations got a chassis code per make. Update [`NOTICE.md`](https://github.com/app-torq/torq/blob/main/internal/catalog/data/NOTICE.md) with the new retrieval date and commit.
+The report lists how many generations got a chassis code per make, the top motorcycle models of the main makes, and motorcycle names that look like type codes. Before adding a correction to `motorcycles.txt`, check the register: only merge names that share a type approval, or a code with its registered full name. Update [`NOTICE.md`](https://github.com/app-torq/torq/blob/main/internal/catalog/data/NOTICE.md) and the README with the new retrieval date and commit.

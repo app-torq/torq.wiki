@@ -24,6 +24,8 @@ Each endpoint chooses which events it receives. Digest days and hours are set un
 | Home Assistant | Webhook trigger URL `…/api/webhook/<id>` | Use `trigger.json.title`, `trigger.json.reminder.state` and so on in automations |
 | Generic JSON | Any URL | The `torq.notification/v1` payload below |
 
+If the instance has a [name](Shop-Name-and-Logo), Discord posts use it as the sender name, ntfy and Gotify titles start with it ("Garage Nord · Overdue: …"), and the JSON payload has an `instance` field. Without a name, nothing changes.
+
 Custom headers can be added to every endpoint. Header values are write-only: torq never shows or returns them after saving.
 
 > [!TIP]
@@ -75,8 +77,10 @@ Failed deliveries are retried after 30 seconds, 2 minutes and 10 minutes. Every 
 | `url` | Link into torq; only present when `TORQ_BASE_URL` is set |
 | `sent_at` | RFC 3339 timestamp |
 | `reminder.state` | `due_soon` or `overdue` |
-| `reminder.trigger` | Which limit caused the state: `km` or `time` |
+| `reminder.trigger` | Which limit caused the state: `km`, `time` or `hours` |
 | `reminder.remaining_km`, `remaining_days` | Negative when overdue. Distances in JSON are always km |
+| `reminder.hour_meter`, `next_due_hours`, `remaining_hours` | For reminders by [operating hours](Hour-Meters): the meter's name and the hours; `null` otherwise |
+| `instance.name` | The instance name; only present when one is set |
 | `vehicle.odometer_unit` | `km` or `mi`: the unit to show the vehicle's distances in |
 | `vehicle` | The vehicle; absent in digests (each digest item carries its own `vehicle`) |
 

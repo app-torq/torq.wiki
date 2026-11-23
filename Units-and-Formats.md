@@ -10,6 +10,15 @@ Everything that belongs to the vehicle uses its unit: the odometer and quick upd
 
 A new vehicle starts with the distance unit of the user who creates it. Changing the unit later only changes the display; the stored km stay the same.
 
+## Displacement and power per vehicle
+
+Since v1.5.0, a vehicle can also show its displacement and power in its own units, whatever each user's preference says: pick **cm³, L or ci** and **kW, PS or hp** in the vehicle form, or leave **My preference**. The overview, the spec sheet and the printable history use the vehicle's units. Changing the unit in the form converts the number you typed, so 321 hp becomes 325 PS rather than 321 PS.
+
+## Hours and motorcycle values
+
+- **Operating hours** are never converted; see [Hour meters](Hour-Meters).
+- A motorcycle's **fork oil** follows your fluid unit; **valve clearance** is shown in mm for everyone. See [Motorcycles](Motorcycles).
+
 ## Your units
 
 Under **Settings → Preferences**, each user chooses:

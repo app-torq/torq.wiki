@@ -1,6 +1,6 @@
 # torq wiki
 
-torq is a self-hosted maintenance logbook and DIY repair tracker for people who work on their own cars. It runs as one small Docker container with an embedded SQLite database.
+torq is a self-hosted maintenance logbook and DIY repair tracker for people who work on their own cars and motorcycles. It runs as one small Docker container with an embedded SQLite database.
 
 ## Start here
 
@@ -11,11 +11,15 @@ torq is a self-hosted maintenance logbook and DIY repair tracker for people who 
 ## Using torq
 
 - **[Units and formats](Units-and-Formats)**: metric, US or UK units, odometer unit per vehicle, date and time formats.
-- **[Reminders](Reminders)**: by distance or time, due-soon windows, and work that was never done.
+- **[Motorcycles](Motorcycles)**: the vehicle type, the motorcycle catalog, spec sheet fields and service categories.
+- **[Hour meters](Hour-Meters)**: operating hours for tractors, machinery or a generator, with reminders by hours.
+- **[Reminders](Reminders)**: by distance, hours or time, due-soon windows, and work that was never done.
 - **[Project priorities](Project-Priorities)**: your own priority list to sort and filter repair projects.
+- **[Project tags](Project-Tags)**: free-form tags to filter and search repair projects.
+- **[Shop name and logo](Shop-Name-and-Logo)**: your own name, logo and contact details in the app and on the printed history.
 - **[Using torq on your phone](Phone-App)**: install it as an app from the browser.
 - **[Notifications and webhooks](Notifications-and-Webhooks)**: Discord, ntfy, Gotify, Home Assistant and the generic JSON payload.
-- **[Vehicle catalog](Vehicle-Catalog)**: HSN/TSN quick-fill, make → model → chassis code → engine, and online catalog updates.
+- **[Vehicle catalog](Vehicle-Catalog)**: HSN/TSN quick-fill, make → model → chassis code → engine (or version for motorcycles), online catalog updates, and the data sources and their licenses.
 - **[Spec sheet auto-fill](Spec-Sheet-Auto-Fill)**: look up fluids, capacities, lug torque and tyre pressure on the web, with sources.
 
 ## Operating torq

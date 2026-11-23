@@ -15,6 +15,16 @@ Browsers use a session cookie. Apps and scripts sign in with `"token": true` and
 
 Within `/api/v1`, changes are additive only: nothing is renamed or removed, and no request field becomes required. `api_version` rises with every release that adds something. Clients should ignore unknown fields and handle new values in fields whose description lists the possible values.
 
+## API levels
+
+| Level | Release | Adds |
+|---|---|---|
+| 4 | v1.5.0 | Displacement and power units per vehicle |
+| 5 | v1.6.0 | Project tags |
+| 6 | v1.7.0 | Hour meters, hours on entries and reminders, cost per hour |
+| 7 | v1.8.0 | Instance name, logo and contact details (`branding`) |
+| 8 | v1.8.0 | Vehicle types, the catalog filter by type, motorcycle spec fields, service categories per vehicle type |
+
 ## Units
 
 The API is always metric (`*_km`, `*_ml`, Nm, bar, cm³, `power_w`). A vehicle's distances should be shown in its `odometer_unit`; everything else in the signed-in user's unit preferences from `GET /auth/me`. See [Units and formats](Units-and-Formats).

@@ -26,7 +26,7 @@ Each garage has one ordered list of priorities under **Settings → Project prio
 - **Dashboard**: open projects by status, then priority.
 - **Filter**: the **Priority** filter selects one or more priorities and/or "No priority". The selection is part of the address, so a filtered view can be bookmarked.
 
-Manual drag ordering of projects isn't part of this version; it may follow if there's demand ([#15](https://github.com/app-torq/torq/issues/15)). Free-form tags for projects are planned separately ([#16](https://github.com/app-torq/torq/issues/16)).
+Manual drag ordering of projects isn't part of this version; it may follow if there's demand ([#15](https://github.com/app-torq/torq/issues/15)). To group projects further, use [project tags](Project-Tags).
 
 ## Display
 

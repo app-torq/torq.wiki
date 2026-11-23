@@ -15,7 +15,7 @@ All settings are environment variables and all are optional.
 | `TORQ_LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error` |
 | `TORQ_LOG_FORMAT` | `json` | `json` or `text` |
 | `TZ` | `UTC` | Time zone for reminder dates and digest schedules |
-| `TORQ_DEMO_MODE` | `false` | `true` for a public demo: account and webhook changes and uploads are turned off |
+| `TORQ_DEMO_MODE` | `false` | `true` for a public demo: account and webhook changes, uploads and the [shop name and logo](Shop-Name-and-Logo) are turned off |
 
 Units, date and time formats are not environment variables: each user sets them in the app, and administrators set the defaults for new users under **Settings → Instance**. See [Units and formats](Units-and-Formats).
 
@@ -23,7 +23,7 @@ Units, date and time formats are not environment variables: each user sets them 
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `TORQ_CATALOG_ONLINE_UPDATES` | `true` | Lets administrators refresh the vehicle catalog from KBA and GitHub (**Settings → About & data sources → Update now**). `false` keeps torq fully offline. See [Vehicle catalog](Vehicle-Catalog) |
+| `TORQ_CATALOG_ONLINE_UPDATES` | `true` | Lets administrators refresh the vehicle catalog from KBA, GitHub and RDW (**Settings → About & data sources → Update now**). `false` keeps torq fully offline. See [Vehicle catalog](Vehicle-Catalog) |
 
 ## Spec sheet auto-fill (optional)
 

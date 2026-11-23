@@ -32,7 +32,7 @@ On a VPS, disk snapshots from your provider (e.g. Hetzner Backups) are a simple 
 
 ## Exports
 
-Each vehicle's **History** can be printed or exported as JSON or CSV, for archiving or when selling a car.
+Each vehicle's **History** can be printed or exported as JSON or CSV, for archiving or when selling a vehicle. New CSV columns are always appended, so existing columns keep their positions: `hour_meter` and `hours` (v1.7.0), `vehicle_type` (v1.8.0). With an [instance name](Shop-Name-and-Logo) set, the CSV starts with an `instance` row and the JSON has `instance.name`.
 
 ## Upgrades
 

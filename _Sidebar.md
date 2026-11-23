@@ -7,8 +7,12 @@
 
 **Features**
 - [Units and formats](Units-and-Formats)
+- [Motorcycles](Motorcycles)
+- [Hour meters](Hour-Meters)
 - [Reminders](Reminders)
 - [Project priorities](Project-Priorities)
+- [Project tags](Project-Tags)
+- [Shop name and logo](Shop-Name-and-Logo)
 - [Using torq on your phone](Phone-App)
 - [Notifications and webhooks](Notifications-and-Webhooks)
 - [Vehicle catalog](Vehicle-Catalog)

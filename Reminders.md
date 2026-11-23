@@ -1,21 +1,25 @@
 # Reminders
 
-Reminders tell you when routine work is due, by distance, by time, or whichever comes first. They are re-checked with every odometer update and service entry, and every 15 minutes for time-based limits.
+Reminders tell you when routine work is due, by distance, by time, by operating hours, or whichever comes first. They are re-checked with every odometer or hours update and service entry, and every 15 minutes for time-based limits.
 
 ## Two kinds
 
 - **Service category** (oil, brake fluid, filters, …): resets automatically when you log a service entry with that category.
 - **Standalone check** (e.g. "Inspect CV boots"): resets with **Mark done**, which also records the odometer.
 
-Choosing a category fills in its default interval. For vehicles in miles, defaults are rounded to the nearest 500 mi.
+Choosing a category fills in its default interval. For vehicles in miles, defaults are rounded to the nearest 500 mi. The category list offers the categories that fit the vehicle: motorcycles get their own (chain, valve clearance, fork oil, …) and don't see car-only ones such as the cabin filter; see [Motorcycles](Motorcycles).
+
+## Hours
+
+For a vehicle with an [hour meter](Hour-Meters), a reminder can also have an hours interval, e.g. engine oil every 250 h or 12 months. The early warning in hours defaults to a tenth of the interval. Hours, distance and time combine freely; whichever is reached first counts.
 
 ## States
 
 | State | When |
 |---|---|
 | Upcoming | Not yet within the "due soon" window |
-| Due soon | Within the warning distance or days (defaults: 1,000 km and 30 days) |
-| Overdue | The distance or date is reached |
+| Due soon | Within the warning distance, hours or days (defaults: 1,000 km, a tenth of the hours interval, 30 days) |
+| Overdue | The distance, hours or date is reached |
 
 Webhooks fire when a reminder becomes due soon or overdue, once per state change. Paused reminders and reminders of archived vehicles never notify.
 
