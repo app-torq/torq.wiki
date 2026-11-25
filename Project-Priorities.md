@@ -4,7 +4,7 @@ Every self-repair project can have a **priority**: how urgent it is. The board a
 
 ## The priority list
 
-Each garage has one ordered list of priorities under **Settings → Project priorities**. torq starts with **Urgent**, **High**, **Normal** and **Low**; any household member can:
+Each garage has one ordered list of priorities under **Settings → Project priorities**. torq starts with **Urgent**, **High**, **Normal** and **Low**; users whose [role](Roles-and-Permissions) allows managing priorities and tags (every member by default) can:
 
 - **rename** a priority (clear the name to get the translated built-in name back),
 - **recolor** it from a fixed palette of 12 colors that stay readable in the dark theme,

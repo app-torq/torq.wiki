@@ -22,7 +22,7 @@ On the vehicle's **Overview**, the [QR code](QR-Codes) card has a **Public link*
 2. **Copy** the address, or switch the QR code above to **Public link**: **Download PNG** and **Print label** then use the public link, and the label reads "Scan to see the maintenance record".
 3. Under **Also show**, tick costs, license plate or VIN. Changes apply right away; the address stays the same.
 
-Any member can manage the link of any vehicle.
+Users whose [role](Roles-and-Permissions) allows **Manage the public link** on the vehicle can manage it; others see the address but can't change it.
 
 ## Renewing and turning off
 

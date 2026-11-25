@@ -18,6 +18,7 @@ torq is a self-hosted maintenance logbook and DIY repair tracker for people who 
 - **[Project tags](Project-Tags)**: free-form tags to filter and search repair projects.
 - **[QR codes](QR-Codes)**: a printable QR code per vehicle that opens it in torq.
 - **[Public vehicle links](Public-Vehicle-Links)**: a read-only maintenance record per vehicle for a workshop or a buyer, without an account.
+- **[Roles and permissions](Roles-and-Permissions)**: what each user may change and which vehicles they see.
 - **[Shop name and logo](Shop-Name-and-Logo)**: your own name, logo and contact details in the app and on the printed history.
 - **[Using torq on your phone](Phone-App)**: install it as an app from the browser.
 - **[Notifications and webhooks](Notifications-and-Webhooks)**: Discord, ntfy, Gotify, Home Assistant and the generic JSON payload.
