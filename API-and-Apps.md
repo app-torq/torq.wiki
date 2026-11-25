@@ -24,6 +24,7 @@ Within `/api/v1`, changes are additive only: nothing is renamed or removed, and 
 | 6 | v1.7.0 | Hour meters, hours on entries and reminders, cost per hour |
 | 7 | v1.8.0 | Instance name, logo and contact details (`branding`) |
 | 8 | v1.8.0 | Vehicle types, the catalog filter by type, motorcycle spec fields, service categories per vehicle type |
+| 9 | v1.10.0 | Public vehicle links (, the public record at , the admin list and switch) |
 
 ## Units
 

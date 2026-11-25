@@ -20,5 +20,6 @@ If the address changes later (new domain, new IP), print the labels again.
 - Scanning without being signed in shows the sign-in page, which then opens the vehicle.
 - On iPhones, a scanned link opens in Safari rather than in the app added to the home screen, so you need to sign in in Safari once. See [Using torq on your phone](Phone-App).
 
-> [!NOTE]
-> Read-only access without signing in, enabled per vehicle with its own revocable link, is planned ([#38](https://github.com/app-torq/torq/issues/38)).
+## A code for the public link
+
+When the vehicle has a [public link](Public-Vehicle-Links), the card can switch the code between **Open in torq** and **Public link**. The public code opens the read-only maintenance record without signing in, e.g. for a workshop or a buyer; the label then reads "Scan to see the maintenance record".
