@@ -10,7 +10,7 @@ Vehicles tracked by hours only never show a distance in torq.
 
 ## Updating hours
 
-Hours work like the odometer: update them from the vehicle page, the dashboard or the quick actions, with a reading history. torq asks before saving a lower value or an unusually large jump. Hours have one decimal, like most hour meters (1,250.4 h), and are never converted.
+Hours work like the odometer: update them from the vehicle page, the dashboard or the quick actions, with a reading history. For a vehicle tracked by both, the dashboard and the quick actions offer both inputs (since v1.9.0). torq asks before saving a lower value or an unusually large jump. Hours have one decimal, like most hour meters (1,250.4 h), and are never converted.
 
 ## Service entries and repairs
 
