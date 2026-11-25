@@ -16,6 +16,7 @@
 - [Public vehicle links](Public-Vehicle-Links)
 - [Shop name and logo](Shop-Name-and-Logo)
 - [Roles and permissions](Roles-and-Permissions)
+- [Two-factor sign-in and passkeys](Two-Factor-Sign-In)
 - [Using torq on your phone](Phone-App)
 - [Notifications and webhooks](Notifications-and-Webhooks)
 - [Vehicle catalog](Vehicle-Catalog)

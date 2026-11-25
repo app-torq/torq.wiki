@@ -66,4 +66,5 @@ Administrators see who has access to a vehicle on its **Overview**, in the **Acc
 - [Notifications](Notifications-and-Webhooks) are set up by administrators and still cover all vehicles.
 - Deleting a role asks which role its users move to.
 - At least one active administrator always remains: the last one can't be given another role, disabled or deleted.
+- A role can also require [two-factor sign-in](Two-Factor-Sign-In) for its users.
 - In the demo, roles and vehicle access can't be changed.

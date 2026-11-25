@@ -8,7 +8,7 @@ All settings are environment variables and all are optional.
 |---|---|---|
 | `TORQ_DATA_DIR` | `/data` | Database, attachments and automatic backups |
 | `TORQ_LISTEN_ADDR` | `:8080` | HTTP listen address |
-| `TORQ_BASE_URL` | *(empty)* | Public URL without trailing slash, e.g. `https://torq.example.com`. Enables links in notifications and, when https, the `Secure` cookie flag |
+| `TORQ_BASE_URL` | *(empty)* | Public URL without trailing slash, e.g. `https://torq.example.com`. Enables links in notifications, [passkeys](Two-Factor-Sign-In) and, when https, the `Secure` cookie flag |
 | `TORQ_COOKIE_SECURE` | `auto` | `true`/`false` to force the `Secure` cookie flag; `auto` follows `TORQ_BASE_URL` |
 | `TORQ_TRUSTED_PROXIES` | *(empty)* | Comma-separated CIDRs whose `X-Forwarded-For` header is trusted, for login throttling behind a reverse proxy |
 | `TORQ_MAX_UPLOAD_MB` | `25` | Per-file upload limit for photos and documents (JPEG, PNG, WebP, HEIC, PDF) |

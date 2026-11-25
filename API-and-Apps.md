@@ -26,6 +26,7 @@ Within `/api/v1`, changes are additive only: nothing is renamed or removed, and 
 | 8 | v1.8.0 | Vehicle types, the catalog filter by type, motorcycle spec fields, service categories per vehicle type |
 | 9 | v1.10.0 | Public vehicle links (`/vehicles/{id}/share`, the public record at `/shared/{token}`, the admin list and switch) |
 | 10 | v1.11.0 | [Roles and permissions](Roles-and-Permissions): `/roles`, vehicle access, `permissions` on the signed-in user and on vehicles, `x-torq-permission` in the contract |
+| 11 | v1.12.0 | [Two-factor sign-in and passkeys](Two-Factor-Sign-In): the second sign-in step, passkey sign-in, `/me/mfa` and friends, `mfa_*` on users, `require_mfa` on roles |
 
 ## Units
 

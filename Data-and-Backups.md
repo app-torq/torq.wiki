@@ -6,7 +6,10 @@ Everything torq stores lives in one directory, `/data` in the container (`TORQ_D
 /data/torq.db (+ -wal, -shm)   SQLite database (WAL mode)
 /data/attachments/             uploaded photos, manuals and invoices
 /data/backups/                 automatic copies taken before each schema upgrade (newest 3 kept)
+/data/secret.key               encrypts the authenticator-app secrets of two-factor sign-in (since v1.12.0)
 ```
+
+Back up `secret.key` together with the database. Without it, codes from authenticator apps stop working and users sign in with a recovery code.
 
 ## Backups
 
