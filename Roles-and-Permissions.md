@@ -1,6 +1,6 @@
 # Roles and permissions
 
-Several people can share one garage without everyone being able to change or see everything. Administrators decide per role what its users may change, whether they see every vehicle or only the vehicles assigned to them, and what they see on a vehicle. Available since v1.11.0; hiding parts of a vehicle since v1.13.0.
+Several people can share one garage without everyone being able to change or see everything. Administrators decide per role what its users may change, whether they see every vehicle or only the vehicles assigned to them, and what they see on a vehicle. Available since v1.11.0; hiding parts of a vehicle since v1.13.0; users sharing their own vehicles since v1.14.0.
 
 ## Roles
 
@@ -54,6 +54,7 @@ The permissions below are about changes.
 - Add and edit projects (including parts, status, photos and new tags)
 - Delete projects
 - Manage the [public link](Public-Vehicle-Links) (including costs, VIN or license plate only when the role sees them)
+- Share own vehicles with other users (see [below](#users-share-their-own-vehicles))
 - Export and print the history
 
 Photos and files follow what they belong to: a service entry's photos need "Add and edit service entries", a project's "Add and edit projects".
@@ -65,7 +66,7 @@ Photos and files follow what they belong to: a service entry's photos need "Add 
 - Manage project priorities and tags
 - Update the vehicle catalog online
 
-Users, roles, vehicle access, webhooks and the instance settings always stay with administrators; no role can be given them.
+Users, roles, webhooks and the instance settings always stay with administrators; no role can be given them. Vehicle access too, except that a role can let its users [share their own vehicles](#users-share-their-own-vehicles).
 
 ## Vehicles a user sees
 
@@ -79,7 +80,22 @@ A vehicle the user adds themselves is assigned to them with **Edit**.
 
 Vehicles a user can't see don't show up anywhere: not in the vehicle list, the dashboard, reminders, the service logbook, projects, costs or tag suggestions. Opening one by its address shows "not found", as if it didn't exist.
 
-Administrators see who has access to a vehicle on its **Overview**, in the **Access** card.
+Administrators see who has access to a vehicle on its **Overview**, in the **Access** card, including who shared it with whom.
+
+## Users share their own vehicles
+
+With the permission **Share own vehicles**, users can give other users access to their vehicles themselves, e.g. to a partner who also drives the car or a workshop on the same instance, and take it back. No role has it after the update; tick it for the roles that should.
+
+On the vehicle's **Overview**, the **Shared with** card lists who the user shared it with. To share, type the other user's exact **username**, choose **View** or **Edit** and click **Share**. The level can be changed and the share taken back at any time; it applies immediately. The other person sees "Shared with you by …" on the vehicle.
+
+- **What can be shared:** vehicles the user has with **Edit** from an administrator or added themselves. A vehicle someone else shared with them can't be shared further. Roles that see all vehicles can share any vehicle if they also may change vehicles.
+- **Who can receive it:** active users whose role uses assigned vehicles; everyone else already sees every vehicle.
+- **No names are revealed:** there is no list of users to pick from. If a vehicle can't be shared with a name (unknown, an administrator, someone who already has access, …), the message is always the same, and many failed attempts in a row are slowed down. Ask the other person for their username.
+- **Their role still counts:** **Edit** only adds the vehicle. What the other person may change and see is decided by their own role.
+- **Shares follow the sharer:** they end when the sharer loses **Edit** on the vehicle or their account is deleted. If the sharer's role loses the permission or the account is disabled, the shares stay; the sharer can still take them back.
+- **Administrators** see "shared by …" in the **Access** card and in **Settings → Users** and can change or remove every share. A share they change becomes their own assignment; saving the vehicle list without touching it keeps it as it was.
+
+Example: a shop gives its **Customer** role **Share own vehicles**, so a customer can add their partner (role **Family**, view only) to their car without asking the shop.
 
 ## Good to know
 
@@ -90,4 +106,4 @@ Administrators see who has access to a vehicle on its **Overview**, in the **Acc
 - Deleting a role asks which role its users move to.
 - At least one active administrator always remains: the last one can't be given another role, disabled or deleted.
 - A role can also require [two-factor sign-in](Two-Factor-Sign-In) for its users.
-- In the demo, roles and vehicle access can't be changed.
+- In the demo, roles and vehicle access can't be changed, and vehicles can't be shared.

@@ -28,6 +28,7 @@ Within `/api/v1`, changes are additive only: nothing is renamed or removed, and 
 | 10 | v1.11.0 | [Roles and permissions](Roles-and-Permissions): `/roles`, vehicle access, `permissions` on the signed-in user and on vehicles, `x-torq-permission` in the contract |
 | 11 | v1.12.0 | [Two-factor sign-in and passkeys](Two-Factor-Sign-In): the second sign-in step, passkey sign-in, `/me/mfa` and friends, `mfa_*` on users, `require_mfa` on roles |
 | 12 | v1.13.0 | [What a role sees](Roles-and-Permissions#what-a-role-sees): eight `*.view` permissions (scope `view`), `x-torq-see` in the contract, hidden values `null`/empty, an optional `id` on service entry items |
+| 13 | v1.14.0 | [Users share their own vehicles](Roles-and-Permissions#users-share-their-own-vehicles): `vehicle_access.share`, `/vehicles/{id}/shared-with`, `sharing.refused`, `origin` and `granted_by` on assignments, `shared_by` on vehicles |
 
 ## Units
 
