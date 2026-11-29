@@ -22,11 +22,12 @@ On every vehicle they see, users see everything their role's **Sees** permission
 
 - **See the Service Logbook**
 - **See self-repair projects**
+- **See accessories** (the [Accessories](Accessories) tab)
 - **See reminders**
 - **See reports and the vehicle history** (the cost report and the vehicle's history tab)
 - **See costs**: prices, totals, cost types and the cost report
-- **See notes**: notes on service entries and the procedure notes of projects
-- **See attachments**: photos and files of service entries, spec entries and projects (the vehicle photo stays visible)
+- **See notes**: notes on service entries and accessories and the procedure notes of projects
+- **See attachments**: photos and files of service entries, spec entries, projects and accessories (the vehicle photo stays visible)
 - **See VIN and license plate**
 
 A hidden area disappears from the menu, the vehicle tabs and the dashboard; opening it by its address shows "You don't have permission to do this." Hidden details aren't shown anywhere: not on screen, in exports and printouts, in search results or through the [API](API-and-Apps). The server leaves them out; the app doesn't just hide them.
@@ -53,11 +54,15 @@ The permissions below are about changes.
 - Manage reminders
 - Add and edit projects (including parts, status, photos and new tags)
 - Delete projects
+- Add and edit accessories (including their documents and photos)
+- Delete accessories
 - Manage the [public link](Public-Vehicle-Links) (including costs, VIN or license plate only when the role sees them)
 - Share own vehicles with other users (see [below](#users-share-their-own-vehicles))
 - Export and print the history
 
-Photos and files follow what they belong to: a service entry's photos need "Add and edit service entries", a project's "Add and edit projects".
+Photos and files follow what they belong to: a service entry's photos need "Add and edit service entries", a project's "Add and edit projects", an accessory's "Add and edit accessories".
+
+The accessory permissions came with v1.16.0; the update gave them to every role exactly where it had the matching service logbook permission.
 
 **For the whole garage:**
 

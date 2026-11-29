@@ -10,6 +10,7 @@
 - [Motorcycles](Motorcycles)
 - [Hour meters](Hour-Meters)
 - [Reminders](Reminders)
+- [Accessories](Accessories)
 - [Project priorities](Project-Priorities)
 - [Project tags](Project-Tags)
 - [QR codes](QR-Codes)

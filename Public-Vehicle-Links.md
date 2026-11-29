@@ -8,9 +8,10 @@ A vehicle can have a public link that shows its maintenance record to anyone who
 - **Upcoming maintenance**: overdue, due-soon and upcoming reminders with what's left.
 - **Service history**: date, reading, category, brand, specification, quantity and part numbers of every entry.
 - **Specifications** from the spec sheet and your own entries.
+- **Accessories**, if you include them: name, manufacturer, model, part number, installation and removal date, warranty end and the reading when fitted (since v1.16.0).
 - Your [shop name and logo](Shop-Name-and-Logo), if they're set.
 
-**Never shown**: notes, attachments and photos, repair projects, user names. **Only when you include them**: costs, license plate, VIN.
+**Never shown**: notes, attachments and photos, repair projects, user names, and the costs and dealer of accessories. **Only when you include them**: costs, license plate, VIN, accessories.
 
 The page follows the visitor's browser language (English or German) and shows values in the instance's default units and formats (Settings → Instance). It prints cleanly from the browser.
 
@@ -20,7 +21,7 @@ On the vehicle's **Overview**, the [QR code](QR-Codes) card has a **Public link*
 
 1. **Turn on** creates the link. It's off for every vehicle until you do this.
 2. **Copy** the address, or switch the QR code above to **Public link**: **Download PNG** and **Print label** then use the public link, and the label reads "Scan to see the maintenance record".
-3. Under **Also show**, tick costs, license plate or VIN. Changes apply right away; the address stays the same.
+3. Under **Also show**, tick costs, license plate, VIN or accessories. Changes apply right away; the address stays the same.
 
 Users whose [role](Roles-and-Permissions) allows **Manage the public link** on the vehicle can manage it; others see the address but can't change it.
 

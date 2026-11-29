@@ -14,6 +14,7 @@ torq is a self-hosted maintenance logbook and DIY repair tracker for people who 
 - **[Motorcycles](Motorcycles)**: the vehicle type, the motorcycle catalog, spec sheet fields and service categories.
 - **[Hour meters](Hour-Meters)**: operating hours for tractors, machinery or a generator, with reminders by hours.
 - **[Reminders](Reminders)**: by distance, hours or time, due-soon windows, and work that was never done.
+- **[Accessories](Accessories)**: what was fitted after purchase, with costs, warranty, invoices and photos.
 - **[Project priorities](Project-Priorities)**: your own priority list to sort and filter repair projects.
 - **[Project tags](Project-Tags)**: free-form tags to filter and search repair projects.
 - **[QR codes](QR-Codes)**: a printable QR code per vehicle that opens it in torq.
