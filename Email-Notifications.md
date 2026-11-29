@@ -63,6 +63,8 @@ Everything is off until you turn it on. **Send me a test email** checks that ema
 
 Administrators can also add or change a user's address on **Settings → Users** (the user still chooses which emails they get). Each address can belong to one account only.
 
+From v1.18.0, a confirmed address also lets you [reset a forgotten password](Password-Reset). Addresses you enter yourself are confirmed with a link torq sends to them; reminder emails work either way.
+
 ## What's in the emails
 
 - **Due soon / overdue:** one email per reminder when it changes, with the vehicle, what's due (date, distance in the vehicle's km or miles, hours), how much is left or overdue, the current reading and a link to the vehicle's reminders.

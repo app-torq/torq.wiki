@@ -46,6 +46,9 @@ If you require it for your own role and have no second factor yet, you'll land o
 
 ## Lost phone
 
+(Forgot your password instead? See [Password reset](Password-Reset); it keeps your second factor in place.)
+
+
 - With a recovery code: sign in with it, then set up the authenticator app again (turn it off and on) or add a new passkey.
 - Without one: an administrator opens **Settings → Users** and chooses **Reset two-factor sign-in**. This removes the user's authenticator app, passkeys and recovery codes and signs them out everywhere. They then sign in with their password.
 - The last administrator without any recovery code: stop torq, back up the data directory, and remove the second factors of that account directly in the database, with the `sqlite3` tool on the host (the path is your data directory):

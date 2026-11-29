@@ -19,6 +19,7 @@
 - [Legal notice and privacy policy](Legal-Notice-and-Privacy)
 - [Roles and permissions](Roles-and-Permissions)
 - [Two-factor sign-in and passkeys](Two-Factor-Sign-In)
+- [Password reset](Password-Reset)
 - [Using torq on your phone](Phone-App)
 - [Notifications and webhooks](Notifications-and-Webhooks)
 - [Email notifications](Email-Notifications)

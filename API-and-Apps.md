@@ -32,6 +32,7 @@ Within `/api/v1`, changes are additive only: nothing is renamed or removed, and 
 | 14 | v1.15.0 | [Legal links](Legal-Notice-and-Privacy): `legal` on the instance information and instance settings, `demo.legal_locked` |
 | 15 | v1.16.0 | [Accessories](Accessories): `/vehicles/{id}/accessories`, `/accessories/{id}` (+ attachments), `accessories.view`/`.write`/`.delete`, `by_source.accessories_cents`, `accessories` in the history export and public record, `include_accessories` on share links |
 | 16 | v1.17.0 | [Email](Email-Notifications): `/me/email` (+ test), `/settings/email` (+ test, deliveries), `email` on users, `email_available` on the instance information, `demo.email_locked` |
+| 17 | v1.18.0 | [Password reset](Password-Reset): `POST /auth/password-reset` (+ `/complete`), `POST /auth/email/confirm`, `POST /me/email/confirmation`, `password_reset` on the instance information, `confirmed` on `/me/email`, `email_confirmed` on users, `password_reset_enabled`/`password_reset_available`/`base_url_configured` in the email settings, `auth.link_invalid`, `email.reset_unavailable`, `email.link_expired` |
 
 ## Units
 

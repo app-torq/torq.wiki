@@ -8,7 +8,7 @@ Everything lives in the data volume (SQLite database and uploads), see [Data and
 
 | Data | Details |
 |---|---|
-| Accounts | Username, display name, password hash (argon2id), role, language, format and unit preferences, the email address and email choices if entered, when the account was created or disabled |
+| Accounts | Username, display name, password hash (argon2id), role, language, format and unit preferences, the email address, whether and when it was confirmed, and email choices if entered, when the account was created or disabled |
 | Second factors | Authenticator secrets (encrypted with a key in the data volume), hashed recovery codes, passkey public keys and their names |
 | Sessions | For every signed-in browser or app: a hashed token, when it started and was last used, when it expires (30 days without use), the IP address and the browser's user agent, and the device name an app sends. Users see these under **Settings → Devices** and can sign sessions out; they are deleted when they expire or the user signs out |
 | Vehicle data | Vehicles (including VIN and license plate if entered), service entries, projects, parts, costs, reminders, notes, tags, and which account created them |
@@ -16,6 +16,7 @@ Everything lives in the data volume (SQLite database and uploads), see [Data and
 | Public vehicle links | The link's token, what it includes, who turned it on and when it was last opened (no visitor data) |
 | Webhook deliveries | The message, status and the receiver's answer, for the delivery log |
 | Sent emails | Recipient address, subject and content, status and the mail server's answer, for the list of recent emails (the newest 500 are kept) |
+| Reset and confirmation links | A hash of each open link, the address it was sent to and when it expires; deleted when used, replaced or expired. The emails in the list of recent emails don't contain the links |
 | Mail server settings | Server, sign-in name and the password (encrypted with the key in the data volume) |
 
 Sign-in attempts are counted per IP address and per account in memory to slow down guessing; nothing of that is written to disk. The server log lists each API request with method, path, status and duration, but no IP address, user or request content; public link tokens are masked. Your reverse proxy may log more.
