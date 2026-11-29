@@ -21,6 +21,7 @@
 - [Two-factor sign-in and passkeys](Two-Factor-Sign-In)
 - [Using torq on your phone](Phone-App)
 - [Notifications and webhooks](Notifications-and-Webhooks)
+- [Email notifications](Email-Notifications)
 - [Vehicle catalog](Vehicle-Catalog)
 - [Spec sheet auto-fill](Spec-Sheet-Auto-Fill)
 

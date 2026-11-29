@@ -31,6 +31,7 @@ Within `/api/v1`, changes are additive only: nothing is renamed or removed, and 
 | 13 | v1.14.0 | [Users share their own vehicles](Roles-and-Permissions#users-share-their-own-vehicles): `vehicle_access.share`, `/vehicles/{id}/shared-with`, `sharing.refused`, `origin` and `granted_by` on assignments, `shared_by` on vehicles |
 | 14 | v1.15.0 | [Legal links](Legal-Notice-and-Privacy): `legal` on the instance information and instance settings, `demo.legal_locked` |
 | 15 | v1.16.0 | [Accessories](Accessories): `/vehicles/{id}/accessories`, `/accessories/{id}` (+ attachments), `accessories.view`/`.write`/`.delete`, `by_source.accessories_cents`, `accessories` in the history export and public record, `include_accessories` on share links |
+| 16 | v1.17.0 | [Email](Email-Notifications): `/me/email` (+ test), `/settings/email` (+ test, deliveries), `email` on users, `email_available` on the instance information, `demo.email_locked` |
 
 ## Units
 

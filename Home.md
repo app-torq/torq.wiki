@@ -25,6 +25,7 @@ torq is a self-hosted maintenance logbook and DIY repair tracker for people who 
 - **[Legal notice and privacy policy](Legal-Notice-and-Privacy)**: link your Impressum and privacy policy from every page.
 - **[Using torq on your phone](Phone-App)**: install it as an app from the browser.
 - **[Notifications and webhooks](Notifications-and-Webhooks)**: Discord, ntfy, Gotify, Home Assistant and the generic JSON payload.
+- **[Email notifications](Email-Notifications)**: reminders and summaries by email through your own mail server, chosen by each user.
 - **[Vehicle catalog](Vehicle-Catalog)**: HSN/TSN quick-fill, make → model → chassis code → engine (or version for motorcycles), online catalog updates, and the data sources and their licenses.
 - **[Spec sheet auto-fill](Spec-Sheet-Auto-Fill)**: look up fluids, capacities, lug torque and tyre pressure on the web, with sources.
 

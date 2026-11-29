@@ -19,6 +19,10 @@ All settings are environment variables and all are optional.
 
 Units, date and time formats are not environment variables: each user sets them in the app, and administrators set the defaults for new users under **Settings → Instance**. See [Units and formats](Units-and-Formats).
 
+## Email (optional)
+
+The mail server for [email notifications](Email-Notifications) can be set here instead of under **Settings → Email server**: `TORQ_SMTP_HOST`, `TORQ_SMTP_PORT`, `TORQ_SMTP_SECURITY` (`starttls`, `tls` or `none`), `TORQ_SMTP_USERNAME`, `TORQ_SMTP_PASSWORD` or `TORQ_SMTP_PASSWORD_FILE`, `TORQ_SMTP_FROM` and `TORQ_SMTP_FROM_NAME`. See [Email notifications](Email-Notifications#with-environment-variables).
+
 ## Vehicle catalog
 
 | Variable | Default | Purpose |

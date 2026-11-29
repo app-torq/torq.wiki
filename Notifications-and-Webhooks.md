@@ -1,6 +1,6 @@
 # Notifications and webhooks
 
-torq notifies you only through outbound webhooks; there is no e-mail. Administrators add endpoints under **Settings → Webhooks**. Each endpoint sends in the language and formats of the user who created it.
+torq notifies you through outbound webhooks, and from v1.17.0 also by [email](Email-Notifications). Administrators add endpoints under **Settings → Webhooks**. Each endpoint sends in the language and formats of the user who created it.
 
 ## Events
 
