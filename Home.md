@@ -21,6 +21,7 @@ torq is a self-hosted maintenance logbook and DIY repair tracker for people who 
 - **[Roles and permissions](Roles-and-Permissions)**: what each user may change, which vehicles they see and what they see on them; users can share their own vehicles.
 - **[Two-factor sign-in and passkeys](Two-Factor-Sign-In)**: authenticator apps, recovery codes and passkeys, required per role or user.
 - **[Shop name and logo](Shop-Name-and-Logo)**: your own name, logo and contact details in the app and on the printed history.
+- **[Legal notice and privacy policy](Legal-Notice-and-Privacy)**: link your Impressum and privacy policy from every page.
 - **[Using torq on your phone](Phone-App)**: install it as an app from the browser.
 - **[Notifications and webhooks](Notifications-and-Webhooks)**: Discord, ntfy, Gotify, Home Assistant and the generic JSON payload.
 - **[Vehicle catalog](Vehicle-Catalog)**: HSN/TSN quick-fill, make → model → chassis code → engine (or version for motorcycles), online catalog updates, and the data sources and their licenses.
@@ -29,6 +30,7 @@ torq is a self-hosted maintenance logbook and DIY repair tracker for people who 
 ## Operating torq
 
 - **[Data and backups](Data-and-Backups)**: what is stored where, backups, upgrades and rollbacks.
+- **[Privacy notes for operators](Privacy-Notes-for-Operators)**: what torq stores and sends, as input for your privacy policy.
 - **[API and apps](API-and-Apps)**: the REST API, token sign-in and the Devices list.
 - **[Development](Development)**: build, test and contribute.
 

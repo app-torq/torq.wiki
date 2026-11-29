@@ -15,6 +15,7 @@
 - [QR codes](QR-Codes)
 - [Public vehicle links](Public-Vehicle-Links)
 - [Shop name and logo](Shop-Name-and-Logo)
+- [Legal notice and privacy policy](Legal-Notice-and-Privacy)
 - [Roles and permissions](Roles-and-Permissions)
 - [Two-factor sign-in and passkeys](Two-Factor-Sign-In)
 - [Using torq on your phone](Phone-App)
@@ -24,6 +25,7 @@
 
 **Operations**
 - [Data and backups](Data-and-Backups)
+- [Privacy notes for operators](Privacy-Notes-for-Operators)
 - [API and apps](API-and-Apps)
 - [Development](Development)
 
