@@ -2,6 +2,16 @@
 
 torq notifies you through outbound webhooks, and from v1.17.0 also by [email](Email-Notifications). Administrators add endpoints under **Settings → Webhooks**. Each endpoint sends in the language and formats of the user who created it.
 
+```mermaid
+flowchart LR
+    E["Reminder state change\nor Digest schedule"] --> Q["Delivery queue\n(retries: 30s, 2m, 10m)"]
+    Q --> D["Discord"]
+    Q --> N["ntfy"]
+    Q --> G["Gotify"]
+    Q --> H["Home Assistant"]
+    Q --> J["Generic JSON\n(torq.notification/v1)"]
+```
+
 ## Events
 
 | Event | When | Severity |
@@ -18,11 +28,11 @@ Each endpoint chooses which events it receives. Digest days and hours are set un
 
 | Preset | URL to enter | Notes |
 |---|---|---|
-| Discord | Channel webhook URL | Rich embeds, coloured by severity |
-| ntfy | Topic URL, e.g. `https://ntfy.example/torq` | Add `Authorization: Bearer …` for protected topics |
-| Gotify | `https://gotify.example/message` | Add the app token as header `X-Gotify-Key` |
-| Home Assistant | Webhook trigger URL `…/api/webhook/<id>` | Use `trigger.json.title`, `trigger.json.reminder.state` and so on in automations |
-| Generic JSON | Any URL | The `torq.notification/v1` payload below |
+| **Discord** | Channel webhook URL | Rich embeds, coloured by severity |
+| **ntfy** | Topic URL, e.g. `https://ntfy.example/torq` | Add `Authorization: Bearer …` for protected topics |
+| **Gotify** | `https://gotify.example/message` | Add the app token as header `X-Gotify-Key` |
+| **Home Assistant** | Webhook trigger URL `…/api/webhook/<id>` | Use `trigger.json.title`, `trigger.json.reminder.state` and so on in automations |
+| **Generic JSON** | Any URL | The `torq.notification/v1` payload below |
 
 If the instance has a [name](Shop-Name-and-Logo), Discord posts use it as the sender name, ntfy and Gotify titles start with it ("Garage Nord · Overdue: …"), and the JSON payload has an `instance` field. Without a name, nothing changes.
 
@@ -84,6 +94,9 @@ Failed deliveries are retried after 30 seconds, 2 minutes and 10 minutes. Every 
 | `vehicle.odometer_unit` | `km` or `mi`: the unit to show the vehicle's distances in |
 | `vehicle` | The vehicle; absent in digests (each digest item carries its own `vehicle`) |
 
+<details>
+<summary><strong>Digest JSON payload example</strong> (<code>digest_weekly</code> / <code>digest_monthly</code>)</summary>
+
 Digests replace `reminder` and `vehicle` with a `digest` object:
 
 ```json
@@ -100,3 +113,8 @@ Digests replace `reminder` and `vehicle` with a `digest` object:
   }
 }
 ```
+
+</details>
+
+---
+**Related:** [Email notifications](Email-Notifications) · [Reminders](Reminders) · [Hour meters](Hour-Meters)

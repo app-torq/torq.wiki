@@ -1,4 +1,4 @@
-# Configuration
+# ⚙️ Configuration
 
 All settings are environment variables and all are optional.
 
@@ -17,7 +17,8 @@ All settings are environment variables and all are optional.
 | `TZ` | `UTC` | Time zone for reminder dates and digest schedules |
 | `TORQ_DEMO_MODE` | `false` | `true` for a public demo: account and webhook changes, uploads and the [shop name and logo](Shop-Name-and-Logo) are turned off |
 
-Units, date and time formats are not environment variables: each user sets them in the app, and administrators set the defaults for new users under **Settings → Instance**. See [Units and formats](Units-and-Formats).
+> [!TIP]
+> Units, date and time formats are not environment variables: each user sets them in the app, and administrators set the defaults for new users under **Settings → Instance**. See [Units and formats](Units-and-Formats).
 
 ## Email (optional)
 
@@ -50,7 +51,9 @@ Both keys are needed; without them the feature is off. See [Spec sheet auto-fill
 
 ## Where to put the settings
 
-- **Docker**: `-e NAME=value`, or `--env-file torq.env`.
-- **Docker Compose**: an `environment:` block, or a `.env` file next to `docker-compose.yml` (template: [`.env.example`](https://github.com/app-torq/torq/blob/main/.env.example)).
-- **`make dev`**: a `.env` file in the repository root, one `KEY=value` per line, without quotes.
-- **VPS deployment**: `/opt/torq/torq.env` (template: [`deploy/env.example`](https://github.com/app-torq/torq/blob/main/deploy/env.example)).
+| Setup | Location |
+|---|---|
+| **Docker** | `-e NAME=value`, or `--env-file torq.env` |
+| **Docker Compose** | An `environment:` block, or a `.env` file next to `docker-compose.yml` (template: [`.env.example`](https://github.com/app-torq/torq/blob/main/.env.example)) |
+| **`make dev`** | A `.env` file in the repository root, one `KEY=value` per line, without quotes |
+| **VPS deployment** | `/opt/torq/torq.env` (template: [`deploy/env.example`](https://github.com/app-torq/torq/blob/main/deploy/env.example)) |

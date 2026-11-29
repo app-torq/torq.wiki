@@ -1,9 +1,11 @@
-# API and apps
+# 🔌 API and apps
 
 The web app and any other client use the same JSON API under `/api/v1`.
 
-- **Contract**: [`openapi.yaml`](https://github.com/app-torq/torq/blob/main/openapi.yaml) (OpenAPI 3.1). Every release has the matching file attached, so a client can pin the exact contract of a server version.
-- **Guide**: [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md) explains sign-in, errors, units and the compatibility rules.
+| Resource | Link |
+|---|---|
+| **Contract** | [`openapi.yaml`](https://github.com/app-torq/torq/blob/main/openapi.yaml) (OpenAPI 3.1) — attached to every release so clients can pin a server version |
+| **Guide** | [`docs/api.md`](https://github.com/app-torq/torq/blob/main/docs/api.md) — sign-in, errors, units and compatibility rules |
 
 ## Signing in
 

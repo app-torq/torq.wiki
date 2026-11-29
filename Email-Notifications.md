@@ -1,6 +1,8 @@
 # Email notifications
 
-From v1.17.0, torq can send reminders by email through a mail server you already have (SMTP): your mail provider's, your company's, or one in your own network. torq runs no mail server of its own and never receives mail. Email is off until an administrator sets it up, and every user chooses which emails they get.
+> **Available since:** v1.17.0 · **Settings:** **Settings → Email server** (admin) & **Settings → Email notifications** (user)
+
+torq can send reminders by email through a mail server you already have (SMTP): your mail provider's, your company's, or one in your own network. torq runs no mail server of its own and never receives mail. Email is off until an administrator sets it up, and every user chooses which emails they get.
 
 Email and [webhooks](Notifications-and-Webhooks) are independent: use either, both or neither.
 
@@ -27,11 +29,11 @@ Tick **Send email** and save. Then send a **test email** to any address. If it f
 
 | Provider | Server | Encryption | Notes |
 |---|---|---|---|
-| Your own mail account | as in your mail app's outgoing server settings | usually STARTTLS / 587 | Username is usually the full address |
-| Gmail | `smtp.gmail.com` | STARTTLS / 587 | Needs an app password |
-| Microsoft 365 | `smtp.office365.com` | STARTTLS / 587 | SMTP sign-in must be allowed for the mailbox |
-| Mail relay in your network (Postfix, a NAS) | its host name or IP | None / 25 | No username or password |
-| Testing: [Mailpit](https://mailpit.axllent.org) | `localhost` | None / 1025 | Catches every email and shows it in the browser |
+| **Your own mail account** | As in your mail app's outgoing server settings | Usually STARTTLS / 587 | Username is usually the full address |
+| **Gmail** | `smtp.gmail.com` | STARTTLS / 587 | Needs an app password |
+| **Microsoft 365** | `smtp.office365.com` | STARTTLS / 587 | SMTP sign-in must be allowed for the mailbox |
+| **Mail relay in your network** (Postfix, a NAS) | Its host name or IP | None / 25 | No username or password |
+| **Testing:** [Mailpit](https://mailpit.axllent.org) | `localhost` | None / 1025 | Catches every email and shows it in the browser |
 
 ### With environment variables
 
@@ -40,7 +42,7 @@ Instead of the settings page you can set the server in the container's environme
 | Variable | Default | Purpose |
 |---|---|---|
 | `TORQ_SMTP_HOST` | *(empty)* | SMTP server; setting it switches to environment configuration |
-| `TORQ_SMTP_PORT` | by encryption: 587, 465 or 25 | Port |
+| `TORQ_SMTP_PORT` | By encryption: `587`, `465` or `25` | Port |
 | `TORQ_SMTP_SECURITY` | `starttls` | `starttls`, `tls` or `none` |
 | `TORQ_SMTP_USERNAME` | *(empty)* | Username |
 | `TORQ_SMTP_PASSWORD` | *(empty)* | Password |
@@ -63,7 +65,8 @@ Everything is off until you turn it on. **Send me a test email** checks that ema
 
 Administrators can also add or change a user's address on **Settings → Users** (the user still chooses which emails they get). Each address can belong to one account only.
 
-From v1.18.0, a confirmed address also lets you [reset a forgotten password](Password-Reset). Addresses you enter yourself are confirmed with a link torq sends to them; reminder emails work either way.
+> [!TIP]
+> From v1.18.0, a confirmed address also lets you [reset a forgotten password](Password-Reset). Addresses you enter yourself are confirmed with a link torq sends to them; reminder emails work either way.
 
 ## What's in the emails
 
@@ -85,8 +88,12 @@ Emails never show more than the user can see in torq:
 
 Emails are queued when a reminder changes and sent right away. If the mail server is busy or defers an email (greylisting), torq tries again after 1, 5 and 30 minutes. A rejected address isn't retried; the reason is in the list of recent emails. If email is switched off while emails are queued, they aren't sent.
 
-The [demo](https://demo.torq-app.tech) never sends email; its email settings are locked.
+> [!NOTE]
+> The [demo](https://demo.torq-app.tech) never sends email; its email settings are locked.
 
 ## Privacy
 
 Emails go to your mail server and from there to the recipients; they contain vehicle names, license plates (where allowed) and maintenance items. See [Privacy notes for operators](Privacy-Notes-for-Operators).
+
+---
+**Related:** [Password reset](Password-Reset) · [Notifications and webhooks](Notifications-and-Webhooks) · [Configuration](Configuration)

@@ -12,7 +12,9 @@ A new vehicle starts with the distance unit of the user who creates it. Changing
 
 ## Displacement and power per vehicle
 
-Since v1.5.0, a vehicle can also show its displacement and power in its own units, whatever each user's preference says: pick **cm³, L or ci** and **kW, PS or hp** in the vehicle form, or leave **My preference**. The overview, the spec sheet and the printable history use the vehicle's units. Changing the unit in the form converts the number you typed, so 321 hp becomes 325 PS rather than 321 PS.
+> **Available since:** v1.5.0
+
+A vehicle can also show its displacement and power in its own units, whatever each user's preference says: pick **cm³, L or ci** and **kW, PS or hp** in the vehicle form, or leave **My preference**. The overview, the spec sheet and the printable history use the vehicle's units. Changing the unit in the form converts the number you typed, so `321 hp` becomes `325 PS` rather than `321 PS`.
 
 ## Hours and motorcycle values
 
@@ -25,16 +27,16 @@ Under **Settings → Preferences**, each user chooses:
 
 | Quantity | Choices |
 |---|---|
-| Distance (new vehicles, category defaults) | km, mi |
-| Fluids | L / mL, or US qt / gal / fl oz |
-| Torque | Nm, lb-ft |
-| Tire pressure | bar, psi, kPa |
-| Displacement | cm³, L, ci |
-| Power | kW, PS, hp (the other unit is shown in brackets) |
+| **Distance** (new vehicles, category defaults) | `km`, `mi` |
+| **Fluids** | `L` / `mL`, or `US qt` / `gal` / `fl oz` |
+| **Torque** | `Nm`, `lb-ft` |
+| **Tire pressure** | `bar`, `psi`, `kPa` |
+| **Displacement** | `cm³`, `L`, `ci` |
+| **Power** | `kW`, `PS`, `hp` (the other unit is shown in brackets) |
 
-The **Metric**, **US** and **UK** buttons set all of them at once (UK: mi, L, Nm, psi, cm³, hp). The same page has the date format (`YYYY-MM-DD`, `DD.MM.YYYY`, `MM/DD/YYYY`), a 24- or 12-hour clock, the number format and the currency.
+The **Metric**, **US** and **UK** buttons set all of them at once (UK: `mi`, `L`, `Nm`, `psi`, `cm³`, `hp`). The same page has the date format (`YYYY-MM-DD`, `DD.MM.YYYY`, `MM/DD/YYYY`), a 24- or 12-hour clock, the number format and the currency.
 
-Service entries remember the unit an amount was typed in, so "5 qt" shows as 5 qt to everyone.
+Service entries remember the unit an amount was typed in, so "5 qt" shows as `5 qt` to everyone.
 
 ## Defaults for new users
 
@@ -47,4 +49,7 @@ Administrators set the formats and units new accounts start with under **Setting
 - **Webhooks**: the text uses the vehicle's unit ("559 mi left"); the JSON fields stay in km. See [Notifications and webhooks](Notifications-and-Webhooks).
 
 > [!NOTE]
-> Rounding never changes data you didn't edit: a 1998 cm³ engine shown as "2.0 L" is saved back as 1998 cm³ unless you change the field. Whole miles, cubic inches and horsepower round-trip exactly.
+> Rounding never changes data you didn't edit: a `1998 cm³` engine shown as "2.0 L" is saved back as `1998 cm³` unless you change the field. Whole miles, cubic inches and horsepower round-trip exactly.
+
+---
+**Related:** [Hour meters](Hour-Meters) · [Motorcycles](Motorcycles) · [API and apps](API-and-Apps)

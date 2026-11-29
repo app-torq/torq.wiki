@@ -2,6 +2,15 @@
 
 The vehicle form can fill in make, model, generation and technical data from a catalog that ships with torq. It covers cars and, since v1.8.0, motorcycles. Lookups never leave your server and need no API key. Every field also accepts your own text, so unlisted vehicles, imports and engine swaps can always be saved.
 
+```mermaid
+flowchart LR
+    H["HSN / TSN\n(fields 2.1 & 2.2)"] --> HM["Fills make & model"]
+    C["Car cascade"] --> C1["Make → Model → Chassis code → Engine"]
+    C1 --> CD["Fills engine code, power,\ndisplacement & fuel"]
+    M["Motorcycle cascade"] --> M1["Make → Model → Version"]
+    M1 --> MD["Fills displacement,\npower & fuel"]
+```
+
 ## HSN/TSN quick-fill
 
 Type the manufacturer and type key from the German registration certificate (Zulassungsbescheinigung Teil I, fields 2.1 and 2.2) to fill make and model. If several variants share a key, torq offers them to pick from. **Undo** reverts the fill. This works for cars and motorcycles alike.
@@ -30,11 +39,16 @@ An online catalog is kept across restarts until a torq release bundles newer dat
 
 ## Data sources and licenses
 
-- **KBA FZ 6** (Kraftfahrt-Bundesamt), under Datenlizenz Deutschland – Namensnennung – Version 2.0.
-- **vehicle-makes-models** (gor3a, compiled from autoevolution.com), under the Open Database License 1.0.
-- **RDW Open Data** (Rijksdienst voor het Wegverkeer, the Dutch vehicle authority): `Gekentekende_voertuigen` and `Gekentekende_voertuigen_brandstof`, published as Public Domain. Source of the motorcycle catalog.
+| Source | Coverage | License |
+|---|---|---|
+| **KBA FZ 6** (Kraftfahrt-Bundesamt) | HSN/TSN manufacturer and type keys | Datenlizenz Deutschland – Namensnennung – Version 2.0 |
+| **vehicle-makes-models** (gor3a, compiled from autoevolution.com) | Car makes, models, years, engines | Open Database License 1.0 (ODbL 1.0) |
+| **RDW Open Data** (Dutch vehicle authority) | Motorcycle makes, models, versions (`Gekentekende_voertuigen` & `brandstof`) | Public Domain |
 
 The combined catalog is distributed under the ODbL 1.0. The exact attributions, retrieval dates and all transformations are in [`NOTICE.md`](https://github.com/app-torq/torq/blob/main/internal/catalog/data/NOTICE.md) and in the app under **Settings → About & data sources**.
 
 > [!NOTE]
 > The KBA's SV 4.2 directory, which has kW, cm³ and fuel per HSN/TSN, is published as "all rights reserved" and is therefore not bundled. That is why an HSN/TSN lookup fills make and model only; the technical data comes from the engine list or your own entry.
+
+---
+**Related:** [Motorcycles](Motorcycles) · [Spec sheet auto-fill](Spec-Sheet-Auto-Fill) · [Configuration](Configuration)

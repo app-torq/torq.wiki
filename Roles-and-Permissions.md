@@ -1,6 +1,18 @@
 # Roles and permissions
 
-Several people can share one garage without everyone being able to change or see everything. Administrators decide per role what its users may change, whether they see every vehicle or only the vehicles assigned to them, and what they see on a vehicle. Available since v1.11.0; hiding parts of a vehicle since v1.13.0; users sharing their own vehicles since v1.14.0.
+> **Available since:** v1.11.0 · **Hiding vehicle parts:** v1.13.0 · **Users sharing own vehicles:** v1.14.0
+
+Several people can share one garage without everyone being able to change or see everything. Administrators decide per role what its users may change, whether they see every vehicle or only the vehicles assigned to them, and what they see on a vehicle.
+
+```mermaid
+flowchart TD
+    U["User signs in"] --> R{"Role vehicle scope"}
+    R -->|"All vehicles"| S["Apply role 'Sees' & edit permissions"]
+    R -->|"Assigned vehicles"| A["Check admin assignments\n+ vehicles shared by owners"]
+    A -->|"None"| H["Hidden everywhere\n(404 / omitted)"]
+    A -->|"View"| V["Read-only + role 'Sees'"]
+    A -->|"Edit"| S
+```
 
 ## Roles
 
@@ -20,25 +32,27 @@ After an update from an older version, administrators have the Administrator rol
 
 On every vehicle they see, users see everything their role's **Sees** permissions allow. Untick one to hide it:
 
-- **See the Service Logbook**
-- **See self-repair projects**
-- **See accessories** (the [Accessories](Accessories) tab)
-- **See reminders**
-- **See reports and the vehicle history** (the cost report and the vehicle's history tab)
-- **See costs**: prices, totals, cost types and the cost report
-- **See notes**: notes on service entries and accessories and the procedure notes of projects
-- **See attachments**: photos and files of service entries, spec entries, projects and accessories (the vehicle photo stays visible)
-- **See VIN and license plate**
+| Permission | What it hides when unticked |
+|---|---|
+| **See the Service Logbook** | Service Logbook menu, tab, and entries |
+| **See self-repair projects** | Repair projects board, list, and entries |
+| **See accessories** | The [Accessories](Accessories) tab and entries |
+| **See reminders** | Reminders tab, dashboard due items, and reminder emails |
+| **See reports and the vehicle history** | The cost report and the vehicle's history tab |
+| **See costs** | Prices, totals, cost types, and the cost report |
+| **See notes** | Notes on service entries and accessories, and the procedure notes of projects |
+| **See attachments** | Photos and files of service entries, spec entries, projects and accessories (the vehicle photo stays visible) |
+| **See VIN and license plate** | VIN and license plate across screens, exports, and emails |
 
 A hidden area disappears from the menu, the vehicle tabs and the dashboard; opening it by its address shows "You don't have permission to do this." Hidden details aren't shown anywhere: not on screen, in exports and printouts, in search results or through the [API](API-and-Apps). The server leaves them out; the app doesn't just hide them.
 
-**Changing needs seeing.** A role can't change an area it doesn't see: ticking **Add and edit service entries** also ticks **See the Service Logbook**, and unticking a "see" permission unticks the changes that belong to it.
+> [!NOTE]
+> - **Changing needs seeing:** a role can't change an area it doesn't see. Ticking **Add and edit service entries** also ticks **See the Service Logbook**, and unticking a "see" permission unticks the changes that belong to it.
+> - **Editing keeps what's hidden:** someone who doesn't see costs or notes can still edit a service entry or project if their role allows it. The prices and notes already stored stay as they were; new entries are saved without them.
+> - Every role from before v1.13.0 and every new role sees everything until you untick something. Administrators always see everything.
 
-**Editing keeps what's hidden.** Someone who doesn't see costs or notes can still edit a service entry or project if their role allows it. The prices and notes already stored stay as they were; new entries are saved without them.
-
-Every role from before v1.13.0 and every new role sees everything until you untick something. Administrators always see everything.
-
-Example: a **Customer** role without **See costs** and **See notes**, so a shop's customers see what was done on their car but not what the parts cost or the shop's notes.
+> [!TIP]
+> **Example:** A **Customer** role without **See costs** and **See notes**, so a shop's customers see what was done on their car but not what the parts cost or the shop's notes.
 
 ## What a role can allow
 
@@ -77,9 +91,11 @@ Users, roles, webhooks and the instance settings always stay with administrators
 
 A role either sees **all vehicles** or only **assigned vehicles**. For users whose role uses assigned vehicles, open **Settings → Users** and click the number of vehicles next to the user. For each vehicle choose:
 
-- **None**: the user doesn't see it.
-- **View**: the user sees the vehicle and everything their role sees about it, but can't change anything on it.
-- **Edit**: the role's per-vehicle permissions apply.
+| Level | Effect |
+|---|---|
+| **None** | The user doesn't see it. |
+| **View** | The user sees the vehicle and everything their role sees about it, but can't change anything on it. |
+| **Edit** | The role's per-vehicle permissions apply. |
 
 A vehicle the user adds themselves is assigned to them with **Edit**.
 
@@ -100,7 +116,8 @@ On the vehicle's **Overview**, the **Shared with** card lists who the user share
 - **Shares follow the sharer:** they end when the sharer loses **Edit** on the vehicle or their account is deleted. If the sharer's role loses the permission or the account is disabled, the shares stay; the sharer can still take them back.
 - **Administrators** see "shared by …" in the **Access** card and in **Settings → Users** and can change or remove every share. A share they change becomes their own assignment; saving the vehicle list without touching it keeps it as it was.
 
-Example: a shop gives its **Customer** role **Share own vehicles**, so a customer can add their partner (role **Family**, view only) to their car without asking the shop.
+> [!TIP]
+> **Example:** A shop gives its **Customer** role **Share own vehicles**, so a customer can add their partner (role **Family**, view only) to their car without asking the shop.
 
 ## Good to know
 
@@ -112,3 +129,6 @@ Example: a shop gives its **Customer** role **Share own vehicles**, so a custome
 - At least one active administrator always remains: the last one can't be given another role, disabled or deleted.
 - A role can also require [two-factor sign-in](Two-Factor-Sign-In) for its users.
 - In the demo, roles and vehicle access can't be changed, and vehicles can't be shared.
+
+---
+**Related:** [Two-factor sign-in and passkeys](Two-Factor-Sign-In) · [Public vehicle links](Public-Vehicle-Links) · [API and apps](API-and-Apps)

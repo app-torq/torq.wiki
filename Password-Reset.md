@@ -1,6 +1,18 @@
 # Password reset
 
-From v1.18.0, users who forgot their password can choose a new one with a link sent by email, without asking an administrator. It needs [email](Email-Notifications) to be set up.
+> **Available since:** v1.18.0 · **Requires:** [Email notifications](Email-Notifications) + `TORQ_BASE_URL`
+
+Users who forgot their password can choose a new one with a link sent by email, without asking an administrator.
+
+```mermaid
+flowchart LR
+    A["Forgot password?"] --> B["Enter username or email"]
+    B --> C{"Confirmed email\non account?"}
+    C -->|"Yes"| D["Send one-time link\n(valid 30 min)"]
+    C -->|"No"| E["Same generic message\n(no email sent)"]
+    D --> F["Set new password twice"]
+    F --> G["All devices signed out\n+ confirmation email"]
+```
 
 ## Forgot password?
 
@@ -12,7 +24,8 @@ From v1.18.0, users who forgot their password can choose a new one with a link s
 
 The page always shows the same message, whether or not an account matched, so nobody can use it to find out who has an account. The email goes only to the address saved on the account, and only if that address is confirmed (see below). Asking again replaces the previous link.
 
-If no email arrives: check the spam folder, check that your address is confirmed under **Settings → Email notifications**, or ask an administrator to set a new password under **Settings → Users** as before.
+> [!TIP]
+> **No email arrived?** Check the spam folder, check that your address is confirmed under **Settings → Email notifications**, or ask an administrator to set a new password under **Settings → Users** as before.
 
 ### Two-factor sign-in
 
@@ -42,10 +55,16 @@ The page says what's missing. Untick the switch if you prefer to hand out passwo
 
 ### Limits and safety
 
-- At most 3 reset emails per account and hour, and one device may ask 10 times an hour. Guessing links is slowed down like failed sign-ins.
-- Links are stored only in a form that can't be turned back into the link (a hash), and they never appear in the list of recent emails. Until the email is sent, the link is kept only in memory: if torq restarts in between, that email isn't sent and is listed as "link expired"; the user asks again.
-- A new request, any password change, an address change or disabling the account ends open links.
-- Disabled accounts and accounts without a confirmed address get no email.
-- The list of recent emails shows reset, confirmation and notice emails with their result.
+| Safeguard | Behaviour |
+|---|---|
+| **Rate limits** | At most 3 reset emails per account and hour, and 10 per device per hour; guessing links is slowed down like failed sign-ins |
+| **Token storage** | Links are stored only as hashes and never appear in the recent emails list; before sending, links live only in memory (a restart expires them as `"link expired"`) |
+| **Invalidation** | A new request, any password change, an address change, or disabling the account ends open links |
+| **Exclusions** | Disabled accounts and accounts without a confirmed address get no email |
+| **Audit log** | The list of recent emails shows reset, confirmation and notice emails with their result |
 
-The [demo](https://demo.torq-app.tech) doesn't offer password reset.
+> [!NOTE]
+> The [demo](https://demo.torq-app.tech) doesn't offer password reset.
+
+---
+**Related:** [Email notifications](Email-Notifications) · [Two-factor sign-in and passkeys](Two-Factor-Sign-In) · [Configuration](Configuration)

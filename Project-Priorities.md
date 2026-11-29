@@ -1,6 +1,8 @@
 # Project priorities
 
-Every self-repair project can have a **priority**: how urgent it is. The board and the list sort projects by it, and you can filter by it. Available since v1.4.0.
+> **Available since:** v1.4.0 · **Settings:** **Settings → Project priorities**
+
+Every self-repair project can have a **priority**: how urgent it is. The board and the list sort projects by it, and you can filter by it.
 
 ## The priority list
 
@@ -21,12 +23,15 @@ Each garage has one ordered list of priorities under **Settings → Project prio
 
 ## Sorting and filtering
 
-- **Board**: each status column is sorted by priority, then by last update.
-- **List**: **Sort by** Priority (default), Status or Last updated. The choice is remembered in the browser.
-- **Dashboard**: open projects by status, then priority.
-- **Filter**: the **Priority** filter selects one or more priorities and/or "No priority". The selection is part of the address, so a filtered view can be bookmarked.
+| View | Behaviour |
+|---|---|
+| **Board** | Each status column is sorted by priority, then by last update |
+| **List** | **Sort by** Priority (default), Status or Last updated (remembered in the browser) |
+| **Dashboard** | Open projects by status, then priority |
+| **Filter** | **Priority** filter selects one or more priorities and/or "No priority" (saved in the URL so you can bookmark it) |
 
-Manual drag ordering of projects isn't part of this version; it may follow if there's demand ([#15](https://github.com/app-torq/torq/issues/15)). To group projects further, use [project tags](Project-Tags).
+> [!NOTE]
+> Manual drag ordering of projects isn't part of this version; it may follow if there's demand ([#15](https://github.com/app-torq/torq/issues/15)). To group projects further, use [project tags](Project-Tags).
 
 ## Display
 
@@ -35,3 +40,6 @@ Under **Settings → Preferences → Show project priorities as**, each user cho
 ## API
 
 `GET/POST /repair-priorities`, `PATCH/DELETE /repair-priorities/{id}` and `PUT /repair-priorities/order`; projects carry `priority_id`, and `GET /repairs` takes `priority` (repeatable, an id or `none`) and `sort` (`status`, `priority`, `updated`). See [API and apps](API-and-Apps).
+
+---
+**Related:** [Project tags](Project-Tags) · [Roles and permissions](Roles-and-Permissions) · [API and apps](API-and-Apps)

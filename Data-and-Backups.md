@@ -1,29 +1,30 @@
-# Data and backups
+# 💾 Data and backups
 
 Everything torq stores lives in one directory, `/data` in the container (`TORQ_DATA_DIR`):
 
-```
-/data/torq.db (+ -wal, -shm)   SQLite database (WAL mode)
-/data/attachments/             uploaded photos, manuals and invoices
-/data/backups/                 automatic copies taken before each schema upgrade (newest 3 kept)
-/data/secret.key               encrypts the authenticator-app secrets of two-factor sign-in (since v1.12.0)
-```
+| Path | Contents |
+|---|---|
+| `/data/torq.db` (`+ -wal, -shm`) | SQLite database (WAL mode) |
+| `/data/attachments/` | Uploaded photos, manuals and invoices |
+| `/data/backups/` | Automatic copies taken before each schema upgrade (newest 3 kept) |
+| `/data/secret.key` | Encrypts the authenticator-app secrets of two-factor sign-in (since v1.12.0) |
 
-Back up `secret.key` together with the database. Without it, codes from authenticator apps stop working and users sign in with a recovery code.
+> [!IMPORTANT]
+> Back up `secret.key` together with the database. Without it, codes from authenticator apps stop working and users sign in with a recovery code.
 
 ## Backups
 
 > [!WARNING]
 > A copy of `/data` taken while torq is writing can contain an incomplete database. Stop the container first, or let SQLite make the copy.
 
-Consistent backup while torq keeps running. The torq image is distroless and has no `sqlite3`, so a throwaway Alpine container that mounts the same volume makes the copy:
+**Consistent backup while torq keeps running** — the torq image is distroless and has no `sqlite3`, so a throwaway Alpine container that mounts the same volume makes the copy:
 
 ```bash
 docker run --rm -v torq-data:/data alpine sh -c \
   'apk add --no-cache sqlite >/dev/null && sqlite3 /data/torq.db ".backup /data/backups/manual-$(date +%F).db"'
 ```
 
-Copy the whole volume (with torq stopped) to a tar file:
+**Copy the whole volume** (with torq stopped) to a tar file:
 
 ```bash
 docker stop torq
@@ -50,3 +51,6 @@ Images are tagged `latest` and by commit (`ghcr.io/app-torq/torq:sha-<commit>`);
 1. Stop torq.
 2. If the newer version migrated the database, restore your backup, or the copy in `/data/backups/` taken before the upgrade. An older version isn't meant to run on a newer schema.
 3. Start the earlier image, e.g. v1.2.0 is `ghcr.io/app-torq/torq:sha-de3db198af42c812b316bd5d17351edb1a7adce6`.
+
+---
+**Related:** [Installation](Installation) · [Two-factor sign-in and passkeys](Two-Factor-Sign-In) · [Privacy notes for operators](Privacy-Notes-for-Operators)

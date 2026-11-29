@@ -1,4 +1,4 @@
-# Installation
+# ⚡ Installation
 
 torq is one container with an embedded SQLite database. All you need is Docker and a volume for `/data`.
 
@@ -45,6 +45,11 @@ The administrator can add more users under **Settings → Users**. Everyone in a
 
 ## Requirements
 
-- About 30 MB of disk for the image, plus your data and uploads.
-- Typically well under 100 MB of RAM; an online catalog update briefly uses more (up to ~200 MB).
-- No internet access is needed, except for webhooks and the optional online features (catalog update, spec-sheet auto-fill).
+| Resource | Requirement |
+|---|---|
+| **Disk** | About 30 MB for the image, plus your data and uploads |
+| **Memory** | Typically well under 100 MB of RAM; an online catalog update briefly uses more (up to ~200 MB) |
+| **Network** | No internet access is needed, except for webhooks and the optional online features (catalog update, spec-sheet auto-fill) |
+
+---
+**Next:** [Configuration](Configuration) · [Deployment](Deployment) · [Using torq on your phone](Phone-App)

@@ -4,8 +4,10 @@ Reminders tell you when routine work is due, by distance, by time, by operating 
 
 ## Two kinds
 
-- **Service category** (oil, brake fluid, filters, …): resets automatically when you log a service entry with that category.
-- **Standalone check** (e.g. "Inspect CV boots"): resets with **Mark done**, which also records the odometer.
+| Kind | Examples | How it resets |
+|---|---|---|
+| **Service category** | Oil, brake fluid, filters, … | Resets automatically when you log a service entry with that category |
+| **Standalone check** | "Inspect CV boots", … | Resets with **Mark done**, which also records the odometer |
 
 Choosing a category fills in its default interval. For vehicles in miles, defaults are rounded to the nearest 500 mi. The category list offers the categories that fit the vehicle: motorcycles get their own (chain, valve clearance, fork oil, …) and don't see car-only ones such as the cabin filter; see [Motorcycles](Motorcycles).
 
@@ -17,11 +19,11 @@ For a vehicle with an [hour meter](Hour-Meters), a reminder can also have an hou
 
 | State | When |
 |---|---|
-| Upcoming | Not yet within the "due soon" window |
-| Due soon | Within the warning distance, hours or days (defaults: 1,000 km, a tenth of the hours interval, 30 days) |
-| Overdue | The distance, hours or date is reached |
+| **Upcoming** | Not yet within the "due soon" window |
+| **Due soon** | Within the warning distance, hours or days (defaults: `1,000 km`, a tenth of the hours interval, `30 days`) |
+| **Overdue** | The distance, hours or date is reached |
 
-Webhooks fire when a reminder becomes due soon or overdue, once per state change. Paused reminders and reminders of archived vehicles never notify.
+Webhooks and emails fire when a reminder becomes due soon or overdue, once per state change. Paused reminders and reminders of archived vehicles never notify.
 
 ## Last done, or never done
 
@@ -30,4 +32,8 @@ A reminder counts from when the work was **last done**:
 - If you know it, enter the date and odometer. Left empty, torq counts from today and the current odometer.
 - If the work was **never done or you don't know when**, tick **Never done / unknown**. The reminder is then due right away (shown as "Due now") until you log the service or mark it done. You can tick or clear it later when editing.
 
-Once a matching service entry exists, it always takes precedence over these fields.
+> [!NOTE]
+> Once a matching service entry exists, it always takes precedence over these fields.
+
+---
+**Related:** [Hour meters](Hour-Meters) · [Notifications and webhooks](Notifications-and-Webhooks) · [Email notifications](Email-Notifications)

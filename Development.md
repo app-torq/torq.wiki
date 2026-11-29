@@ -1,13 +1,13 @@
-# Development
+# 🛠️ Development
 
 torq is a Go backend (`net/http`, SQLite via `modernc.org/sqlite`, queries generated with sqlc) with a React + TypeScript frontend (Vite, Tailwind CSS, TanStack Query), embedded into a single binary.
 
 ## Requirements
 
-- Go 1.26+
-- Node.js 22
-- golangci-lint v2
-- sqlc, only after editing `internal/store/queries`
+- **Go** 1.26+
+- **Node.js** 22
+- **golangci-lint** v2
+- **sqlc** *(only after editing `internal/store/queries`)*
 
 ## Commands
 
